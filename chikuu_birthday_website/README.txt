@@ -15,11 +15,10 @@ WHAT'S INCLUDED
 - Responsive layout sized for laptop screens and smaller screens.
 
 IMPORTANT BROWSER AUDIO NOTE
-Browsers normally block sound that starts without a user gesture. Open the website and
-click "Start Chikuu's Friendship Challenge" once. Music then starts and is carried
-between pages.
-Keep the same tab/session open while navigating. If the browser blocks it, click the
-music button once.
+The welcome page attempts to start the music automatically. Browsers may block
+unrequested sound, so if it does not start, click "Start Chikuu's Friendship
+Challenge" or the music button once. Music then continues between pages in the same
+tab, including while the video plays. Keep the same tab/session open while navigating.
 
 ADD YOUR OWN MEDIA
 1. Put your 7 photos in assets and name them exactly:
@@ -28,7 +27,7 @@ ADD YOUR OWN MEDIA
    WhatsApp Video 2026-12-05 at 22.12.12.mp4
    Replace that file to use a different video, keeping the same name.
 3. Put an MP3 you are allowed to use in assets and name it:
-   Nange Allava bday _Ringtone.mp3.mpeg
+   ennunu _bekagide.mp3.mpeg
 
 If your photos are PNG, either convert them to JPG or change the filenames in
 js/site.js. The included site displays friendly placeholders until you add media.

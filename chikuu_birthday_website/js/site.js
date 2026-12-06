@@ -1,4 +1,11 @@
 (() => {
+  const isWelcomePage = document.querySelector("#startButton") !== null;
+  const hasStartedJourney = new URLSearchParams(window.location.search).get("journey") === "started";
+  if (!isWelcomePage && !hasStartedJourney) {
+    window.location.replace(new URL("index.html", window.location.href).href);
+    return;
+  }
+
   const audio = document.querySelector("#backgroundMusic, .page-audio");
   const pageContent = document.createElement("div");
   pageContent.id = "page-content";
@@ -214,6 +221,7 @@
       nextUrl.searchParams.set("musicTime", restartMusic ? "0" : String(audio.currentTime));
       nextUrl.searchParams.set("music", musicEnabled ? "on" : "off");
     }
+    nextUrl.searchParams.set("journey", "started");
 
     if (window.location.protocol === "file:" || nextUrl.origin !== window.location.origin) {
       window.location.href = nextUrl.href;
@@ -266,7 +274,9 @@
     audio.volume = 1;
     audio.addEventListener("play", updateMusicButton);
     audio.addEventListener("loadedmetadata", restoreInitialPosition, { once: true });
-    if (musicEnabled) startMusic().catch(updateMusicButton);
+    if (musicEnabled || document.querySelector("#startButton")) {
+      startMusic().catch(updateMusicButton);
+    }
 
     const musicButton = document.createElement("button");
     musicButton.className = "music-control";
